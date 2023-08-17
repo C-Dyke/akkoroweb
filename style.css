@@ -1,0 +1,74 @@
+body{
+    background: #000000;
+    color: #FFFFFF;
+    font-family: sans-serif;
+}
+
+a {
+    color: #E35C38;
+}
+a:hover{
+    color: #E35C38;
+}
+a:visited {
+    color: #E35C38;
+}
+
+img.logo {
+    width: auto;
+    height: 90px;
+}
+
+#navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 64px;
+    margin-right: 64px;
+}
+
+#tagline {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 64px;
+    margin-right: 64px;
+    height: 200px;
+}
+
+#header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 64px;
+    margin-right: 64px;
+    height: 100px;
+}
+
+#content {
+    min-height: 300px;
+    margin-top: 32px;
+    margin-left: 64px;
+    margin-right: 64px; 
+    margin-bottom: 64px;
+
+    border-radius: 32px;
+    border: 2px dotted #E35C38;
+
+    padding: 48px;
+}
+
+#bloglist {
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    padding-left: 64px;
+    padding-right: 64px; 
+    padding-top: 48px;
+    padding-bottom: 48px;
+    background: #1b1d1e;
+}
+
