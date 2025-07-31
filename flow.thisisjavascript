@@ -1,0 +1,14 @@
+function postFlow(sid, source, destination) {
+    const xhttp = new XMLHttpRequest();
+    xhttp.open("GET", "/flow.php?sid=" + sid + "&source=" + source + "&destination=" + destination);
+    xhttp.send();
+}
+
+function getSessionId() {
+    let sid = localStorage.getItem("sessionId");
+    if (!sid) {
+        sid = Math.floor(100000 + Math.random() * 900000);
+        localStorage.setItem("sessionId", sid);
+    }
+    return sid;
+}

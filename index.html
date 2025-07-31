@@ -2,32 +2,37 @@
     <head>
         <title>Akkoro</title>
         <link rel="stylesheet" href="style.css" />
+        <script src="flow.js"></script>
     </head>
 
     <body>
         <div id="navbar">
             <img src="Images/akkoro_logo_with_text_v2_dark.png" class="logo" />
             <nav>
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="projects.html">Projects & Research</a>
-                <a href="blog/">Blog</a>
-                <a href="">Documentation</a>
-                <a href="">Login</a>
+                <a href="index.html" onclick="postFlow(getSessionId(), 'home', 'home')">Home</a>
+                <a href="about.html" onclick="postFlow(getSessionId(), 'home', 'about')">About</a>
+                <a href="projects.html" onclick="postFlow(getSessionId(), 'home', 'projects')">Projects & Research</a>
+                <a href="blog/" onclick="postFlow(getSessionId(), 'home', 'blog')">Blog</a>
+                <!-- <a href="">Documentation</a> -->
+                <a href="login.php">Login</a>
             </nav>
             <a href="https://github.com/akkoro">GitHub</a>
         </div>
 
         <div id="tagline">
-            <h2>Tagline will go here.</h2>
+            <h2>Helping you connect the dots.</h2>
         </div>
 
-        <div id="header">
-            Akkoro is an independent developer specializing in novel, forward-looking cloud development tools.
-        </div>
+    
 
         <div id="content">
-            Content goes here.
+            In the 32 years since the first web page came online, web development has gotten increasingly convoluted. <br/><br/>
+
+Not only is there now a vast number of front-end frameworks and libraries to choose from, but there is also now a huge number of backend services and paradigms to choose from for deployment. This is especially true as your organization scales up! <br/><br/>
+
+Should you be serverless, or deploy to a traditional server? Does it need load-balancing? Fault-tolerance? How should the application be structured? Should it be distributed? Where does the data get stored? Where are application secrets kept? How do you keep it all secure? How do you make sure that it's fast for your users? <br/><br/>
+
+Akkoro can help you answer these questions, and provide tools to make the modern sprawl more manageable. <br/><br/>
         </div>
 
         <footer>

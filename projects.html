@@ -2,29 +2,64 @@
     <head>
         <title>Akkoro</title>
         <link rel="stylesheet" href="style.css" />
+        <script src="flow.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     </head>
 
     <body>
         <div id="navbar">
             <img src="Images/akkoro_logo_with_text_v2_dark.png" class="logo" />
             <nav>
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="projects.html">Projects & Research</a>
-                <a href="blog/">Blog</a>
-                <a href="">Documentation</a>
-                <a href="">Login</a>
+                <a href="index.html"onclick="postFlow(getSessionId(), 'projects', 'home')">Home</a>
+                <a href="about.html"onclick="postFlow(getSessionId(), 'projects', 'about')">About</a>
+                <a href="projects.html"onclick="postFlow(getSessionId(), 'projects', 'projects')">Projects & Research</a>
+                <a href="blog/"onclick="postFlow(getSessionId(), 'projects', 'blog')">Blog</a>
+                <!-- <a href="">Documentation</a> -->
+                <a href="login.php">Login</a>
             </nav>
             <a href="https://github.com/akkoro">GitHub</a>
         </div>
 
         <div id="header">
-            Header content goes here.
+            <h1>Public Projects & Research</h1>
         </div>
 
         <div id="content">
-            Content goes here.
+            <a href="https://github.com/akkoro/assemblylift"><h2>AssemblyLift</h2></a>
+            <img src="Images/AssemblyLift_logo_with_text_dark.png" class="logo" />
+            <div id="contentBody">
+Microservice architecture & containers bring a number of benefits including greater scalability, high fault-tolerance, 
+and faster deployment. 'Serverless' microservices and functions offer scale-to-zero and per-millisecond billing, with 
+implied economic benefits, without having to manage any kind of server. [An explosion of managed cloud services & APIs](https://landscape.cncf.io/) 
+give developers more options than ever to delegate to a third party.
+
+The problem with all of this is that there is now a large number of _things_ &mdash; microservices, functions, data services & APIs, etc. 
+&mdash; which all need to communicate and move data across all kinds of boundaries. The high surface area this creates becomes 
+visible when you use infrastructure-as-code; it can take a large number of virtual cloud resources just to deploy a "simple"
+microservice or FaaS function in a typical production environment.
+
+>**AssemblyLift wants to take the complexity out of building cloud-native applications.**
+
+AssemblyLift provides a batteries-included framework for building function-oriented microservices, portable across vendors 
+and services like AWS and Kubernetes.
+
+An AssemblyLift project is composed of _services_, which are in turn composed of _functions_. A function is code invoked by 
+some event, like an HTTP request. AssemblyLift functions are compiled [WebAssembly](https://webassembly.org/) modules, which
+right now (as of v0.4) can be written in either the [Rust](https://rust-lang.org) or [Ruby](https://ruby-lang.org) programming 
+languages. Services are declared in simple [TOML](https://toml.io) documents called _manifests_. The AssemblyLift CLI `asml` 
+automates the process of compiling and/or packaging functions, generating Terraform HCL and/or Kubernetes YAML derived from 
+your manifests, and deploying images and code to the selected provider(s).
+
+AssemblyLift leverages Wasm's deny-by-default, sandboxed environment to provide capability-based access to external services.
+The AssemblyLift runtime augments the [Wasmtime](https://wasmtime.dev) runtime used internally with an ABI controlling access to 
+[IO Modules](https://docs.assemblylift.akkoro.io/learn-assemblylift/io-modules), which are accessed using an RPC protocol.
+            </div>
+
         </div>
+        <script>
+            var markdown = document.getElementById('contentBody').innerHTML;
+            document.getElementById('contentBody').innerHTML = marked.parse(markdown);
+        </script>
 
         <footer>
             <h5>&copy; 2023 Akkoro Corp.</h5>

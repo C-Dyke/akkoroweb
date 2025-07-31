@@ -7,6 +7,7 @@ require_once 'connect.php';
     <head>
         <title>Akkoro</title>
         <link rel="stylesheet" href="../style.css" />
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     </head>
 
     <body>
@@ -17,8 +18,8 @@ require_once 'connect.php';
                 <a href="/about.html">About</a>
                 <a href="/projects.html">Projects & Research</a>
                 <a href="/blog/">Blog</a>
-                <a href="">Documentation</a>
-                <a href="">Login</a>
+                <!-- <a href="">Documentation</a> -->
+                <a href="/login.php">Login</a>
             </nav>
             <a href="https://github.com/akkoro">GitHub</a>
         </div>
@@ -41,12 +42,16 @@ require_once 'connect.php';
                         $content = htmlentities($row['content']);
 
                         echo "<h1>$title</h1>";
-                        echo"<div>$content</div>";
+                        echo"<div id='contentBody'>$content</div>";
                     
                 }
                 
             ?>
         </div>
+        <script>
+            var markdown = document.getElementById('contentBody').innerHTML;
+            document.getElementById('contentBody').innerHTML = marked.parse(markdown);
+        </script>
 
         <footer>
             <h5>&copy; 2023 Akkoro Corp.</h5>

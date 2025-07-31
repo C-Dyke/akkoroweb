@@ -26,6 +26,14 @@ img.logo {
     justify-content: space-between;
     margin-left: 64px;
     margin-right: 64px;
+
+   
+}
+
+#navbar a {
+
+    padding: 16px;
+    font-size: 16pt;
 }
 
 #tagline {
@@ -36,6 +44,7 @@ img.logo {
     margin-right: 64px;
     height: 200px;
 }
+    
 
 #header {
     display: flex;
@@ -44,6 +53,7 @@ img.logo {
     margin-left: 64px;
     margin-right: 64px;
     height: 100px;
+    justify-content: center;
 }
 
 #content {
@@ -70,5 +80,8 @@ footer {
     padding-top: 48px;
     padding-bottom: 48px;
     background: #1b1d1e;
+}
+#bloglistlink {
+    padding-bottom: 16px;
 }
 

@@ -7,18 +7,19 @@ require_once 'connect.php';
     <head>
         <title>Akkoro</title>
         <link rel="stylesheet" href="../style.css" />
+        <script src="../flow.js"></script>
     </head>
 
     <body>
         <div id="navbar">
             <img src="../Images/akkoro_logo_with_text_v2_dark.png" class="logo" />
             <nav>
-                <a href="/index.html">Home</a>
-                <a href="/about.html">About</a>
-                <a href="/projects.html">Projects & Research</a>
-                <a href="/blog/">Blog</a>
-                <a href="">Documentation</a>
-                <a href="">Login</a>
+                <a href="/index.html"onclick="postFlow(getSessionId(), 'blog', 'home')">Home</a>
+                <a href="/about.html"onclick="postFlow(getSessionId(), 'blog', 'about')">About</a>
+                <a href="/projects.html"onclick="postFlow(getSessionId(), 'blog', 'projects')">Projects & Research</a>
+                <a href="/blog/"onclick="postFlow(getSessionId(), 'blog', 'blog')">Blog</a>
+                <!-- <a href="">Documentation</a> -->
+                <a href="/login.php">Login</a>
             </nav>
             <a href="https://github.com/akkoro">GitHub</a>
         </div>
@@ -38,7 +39,7 @@ require_once 'connect.php';
                         $slug = htmlentities($row['slug']);
                         $time = htmlentities($row['date']);
 
-                        echo "<div id='bloglistlink'><a href='post.php?id=$id'>$title</a> - <time>$time</time></div>";
+                        echo "<div id='bloglistlink'><a href='post.php?id=$id' onclick='postFlow(getSessionId(), \"blog\", \"$title\")'>$title</a> - <time>$time</time></div>";
                     }
 
                 }

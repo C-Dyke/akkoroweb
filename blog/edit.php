@@ -1,4 +1,8 @@
 <html>
+<head>
+        <title>Akkoro</title>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
 <body>
 
 <?php
@@ -31,8 +35,9 @@ if (!empty($_POST['edit'])) {
     //$title = mysql_real_escape_string($dbcon, $_POST('title'));
 
     $sql = "UPDATE Blog SET title='$title', slug='$slug', content='$content' WHERE id='$id'";
-    echo $sql;
     mysqli_query($dbcon, $sql) or die("failed to post" . mysqli_error($dbcon));
+
+    header("location: /blog/admin.php");
 
 
 } else {
@@ -45,7 +50,7 @@ if (!empty($_POST['edit'])) {
             <inpur fpr="slug">Title Slug</label>
             <input type="text" name="slug" id ="slug" value="<?php echo $slug ?>" required />
             <br />
-            <textarea name="content" rows="10" cols="50"><?php echo $content ?> </textarea>
+            <textarea name="content" rows="30" cols="100"><?php echo $content ?> </textarea>
             <br />
             <input type="submit" name="edit" value="Edit" />
         </form>

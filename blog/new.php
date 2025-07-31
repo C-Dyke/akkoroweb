@@ -1,4 +1,8 @@
 <html>
+<head>
+        <title>Akkoro</title>
+        <link rel="stylesheet" href="../style.css" />
+    </head>
 <body>
 
 <?php
@@ -14,8 +18,9 @@ if (!empty($_POST['submit'])) {
     //$title = mysql_real_escape_string($dbcon, $_POST('title'));
 
     $sql = "INSERT INTO Blog (title, author_id, slug, date, content) VALUES('$title', $author_id, '$slug', '$date', '$content')";
-    echo $sql;
     mysqli_query($dbcon, $sql) or die("failed to post" . mysqli_error($dbcon));
+   
+    header("location: /blog/admin.php");
 
 
 } else {
@@ -28,8 +33,8 @@ if (!empty($_POST['submit'])) {
             <inpur fpr="slug">Title Slug</label>
             <input type="text" name="slug" id ="slug" required />
             <br />
-            <textarea name="content" rows="10" cols="50">
-                Write your post here!
+            <textarea name="content" rows="30" cols="100">
+ Write your post here!
             </textarea>
             <br />
             <input type="submit" name="submit" value="Post" />
